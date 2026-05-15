@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zabacar — Restaurant Sénégalais</title>
+  <meta name="description" content="Restaurant Zabacar - Cuisine sénégalaise authentique. Commandez en ligne vos plats préférés." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Z</div>
+      <div class="loader-text">Zabacar</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <img src="images/logo.jpg" alt="Zabacar" class="nav-logo-img">
+        <span class="logo-text">Zabacar<span class="logo-sub">Restaurant</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#menu-section">Menu</a>
+        <a href="#about">À propos</a>
+        <a href="#qrcode-section">QR Code</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="nav-admin-link" onclick="openAdminLogin(); return false;"><i class="fas fa-shield-halved"></i> Admin</a>
+      </div>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+          <i class="fas fa-shopping-basket"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#menu-section" onclick="toggleMobileMenu()">Menu</a>
+      <a href="#about" onclick="toggleMobileMenu()">À propos</a>
+      <a href="#qrcode-section" onclick="toggleMobileMenu()">QR Code</a>
+      <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+      <div class="mobile-menu-divider"></div>
+      <a href="#" class="mobile-admin-link" onclick="toggleMobileMenu(); openAdminLogin(); return false;">
+        <i class="fas fa-lock"></i> Espace Admin
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i> Restaurant Sénégalais Authentique
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-main">Zabacar</span>
+        <span class="hero-title-sub">Saveurs de l'Afrique de l'Ouest</span>
+      </h1>
+      <p class="hero-desc">Découvrez l'authenticité culinaire sénégalaise. Des recettes transmises de génération en génération, préparées avec passion et des ingrédients frais du terroir.</p>
+      <div class="hero-actions">
+        <a href="#menu-section" class="btn-primary"><i class="fas fa-utensils"></i> Voir le Menu</a>
+        <a href="#about" class="btn-outline"><i class="fas fa-play-circle"></i> Notre Histoire</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>12+</span><p>Plats Signature</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>100%</span><p>Ingrédients Frais</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>⭐ 4.9</span><p>Note Clients</p></div>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-strip">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop" alt="Restaurant Zabacar" loading="lazy" />
+          <div class="about-badge-float"><i class="fas fa-award"></i><span>Cuisine Authentique</span></div>
+        </div>
+        <div class="about-text">
+          <div class="section-tag"><i class="fas fa-pepper-hot"></i> Notre Histoire</div>
+          <h2>Une cuisine enracinée<br><em>dans la tradition</em></h2>
+          <p>Zabacar est né de la passion pour la gastronomie sénégalaise. Chaque plat raconte une histoire, chaque épice porte un héritage. Nous vous invitons à un voyage culinaire au cœur de l'Afrique de l'Ouest.</p>
+          <p>Nos cuisiniers maîtrisent des recettes ancestrales transmises de mère en fille, avec des ingrédients soigneusement sélectionnés pour garantir authenticité et excellence.</p>
+          <div class="about-features">
+            <div class="feature"><i class="fas fa-leaf"></i> Produits frais du terroir</div>
+            <div class="feature"><i class="fas fa-fire"></i> Cuisson traditionnelle</div>
+            <div class="feature"><i class="fas fa-heart"></i> Préparé avec amour</div>
+            <div class="feature"><i class="fas fa-truck"></i> Livraison rapide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu-section" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fas fa-book-open"></i> Notre Carte</div>
+        <h2>Découvrez nos <em>Saveurs</em></h2>
+        <p>Des plats préparés avec passion, des saveurs qui vous transportent au Sénégal</p>
+      </div>
+      <div class="category-filter" id="categoryFilter">
+        <button class="filter-btn active" data-cat="all"><i class="fas fa-th-large"></i> Tous</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-basket"></i> Mon Panier</h3>
+      <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-basket-shopping"></i>
+        <p>Votre panier est vide</p>
+        <small>Ajoutez des plats pour commencer</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Sous-total</span><span id="cartSubtotal">0 FCFA</span></div>
+      <div class="cart-total cart-grand"><span>Total</span><strong id="cartTotal">0 FCFA</strong></div>
+      <button class="btn-order" onclick="openOrderModal()"><i class="fas fa-paper-plane"></i> Passer la Commande</button>
+      <button class="btn-clear" onclick="clearCart()"><i class="fas fa-trash"></i> Vider le panier</button>
+    </div>
+  </aside>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fas fa-clipboard-list"></i> Finaliser la Commande</h3>
+        <button class="modal-close" onclick="closeOrderModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary-mini" id="orderSummaryMini"></div>
+        <div class="form-section-title"><i class="fas fa-user"></i> Vos Informations</div>
+        <div class="form-group"><label>Nom complet *</label><input type="text" id="clientName" placeholder="Ex: Mamadou Diallo" /></div>
+        <div class="form-group"><label>Téléphone *</label><input type="tel" id="clientPhone" placeholder="Ex: +221 77 000 00 00" /></div>
+        <div class="form-group"><label>Numéro de table *</label><input type="number" id="clientAddress" placeholder="Ex: 5" min="1" /></div>
+        <div class="form-group"><label>Note / Instructions</label><textarea id="clientNote" placeholder="Instructions spéciales, allergies..." rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeOrderModal()">Annuler</button>
+        <button class="btn-confirm" id="confirmBtn" onclick="submitOrder()"><i class="fas fa-paper-plane"></i> Envoyer la Commande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION / REÇU CLIENT -->
+  <div class="modal-overlay" id="confirmationModal">
+    <div class="modal-box receipt-box">
+      <!-- Header succès -->
+      <div class="receipt-success-header">
+        <div class="receipt-check-anim">
+          <div class="receipt-check-circle">
+            <i class="fas fa-check"></i>
+          </div>
+        </div>
+        <h2>Commande Confirmée !</h2>
+        <p class="receipt-sub">Votre commande a bien été enregistrée</p>
+      </div>
+
+      <!-- Instruction client -->
+      <div class="receipt-instruction">
+        <div class="receipt-instruction-icon"><i class="fas fa-bell"></i></div>
+        <div class="receipt-instruction-text">
+          <strong>Que se passe-t-il maintenant ?</strong>
+          <p>Notre équipe a reçu votre commande. Un serveur passera à votre table <strong id="receiptTable"></strong> pour confirmation. Gardez ce reçu avec vous.</p>
+        </div>
+      </div>
+
+      <!-- Reçu ticket -->
+      <div class="receipt-ticket" id="ticketContent">
+        <div class="ticket-header">
+          <div class="ticket-logo">⭐ ZABACAR</div>
+          <div class="ticket-date" id="ticketDate"></div>
+          <div class="ticket-id" id="ticketId"></div>
+        </div>
+        <div class="ticket-divider">— — — — — — — — — —</div>
+        <div class="ticket-items" id="ticketItems"></div>
+        <div class="ticket-divider">— — — — — — — — — —</div>
+        <div class="ticket-totals" id="ticketTotals"></div>
+        <div class="ticket-footer">
+          <p>Merci de votre confiance ! 🙏</p>
+          <p>📞 +221 77 000 00 00</p>
+          <p>📍 Dakar, Sénégal</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="receipt-actions">
+        <button class="btn-receipt-print" onclick="printTicket()">
+          <i class="fas fa-print"></i> Imprimer le Reçu
+        </button>
+        <button class="btn-receipt-close" onclick="closeConfirmation()">
+          <i class="fas fa-utensils"></i> Continuer à Commander
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR CODE -->
+  <section id="qrcode-section" class="qrcode-section">
+    <div class="container">
+      <div class="section-header light">
+        <div class="section-tag"><i class="fas fa-qrcode"></i> Accès Rapide</div>
+        <h2>QR Code <em>Restaurant</em></h2>
+        <p>Imprimez ce QR code et affichez-le dans votre restaurant pour que vos clients commandent directement</p>
+      </div>
+      <div class="qr-wrapper">
+        <div class="qr-card">
+          <div class="qr-card-header">
+            <img src="images/logo.jpg" alt="Zabacar" class="qr-card-logo-img">
+            <strong>Zabacar</strong>
+          </div>
+          <div id="qrcode-display"></div>
+          <p class="qr-caption">Scannez pour commander</p>
+          <div class="qr-actions">
+            <button class="btn-qr-download" onclick="downloadQR()"><i class="fas fa-download"></i> Télécharger</button>
+            <button class="btn-qr-print" onclick="printQR()"><i class="fas fa-print"></i> Imprimer</button>
+          </div>
+        </div>
+        <div class="qr-info">
+          <h3>Comment utiliser ce QR Code ?</h3>
+          <div class="qr-steps">
+            <div class="qr-step"><span>1</span><div><strong>Imprimez</strong><p>Téléchargez et imprimez le QR code en haute qualité</p></div></div>
+            <div class="qr-step"><span>2</span><div><strong>Affichez</strong><p>Placez-le sur les tables ou à l'entrée de votre restaurant</p></div></div>
+            <div class="qr-step"><span>3</span><div><strong>Scannez</strong><p>Vos clients scannent et accèdent directement au menu</p></div></div>
+            <div class="qr-step"><span>4</span><div><strong>Commandez</strong><p>Ils passent commande et vous recevez tout par email</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/logo.jpg" alt="Zabacar" class="footer-logo-img"> Zabacar
+          </div>
+          <p>L'authenticité sénégalaise dans chaque bouchée. Saveurs de l'Afrique de l'Ouest préparées avec amour.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="https://wa.me/221770000000" class="social-link"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="#hero">Accueil</a>
+          <a href="#menu-section">Notre Menu</a>
+          <a href="#about">À propos</a>
+          <a href="#qrcode-section">QR Code</a>
+        </div>
+        <div class="footer-links">
+          <h4>Catégories</h4>
+          <a href="#menu-section">Plats Principaux</a>
+          <a href="#menu-section">Grillades</a>
+          <a href="#menu-section">Soupes & Bouillons</a>
+          <a href="#menu-section">Boissons & Desserts</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Dakar, Sénégal</span></div>
+          <div class="contact-item"><i class="fas fa-phone"></i><span>+221 77 000 00 00</span></div>
+          <div class="contact-item"><i class="fas fa-envelope"></i><span>babacarsamb3075@gmail.com</span></div>
+          <div class="contact-item"><i class="fas fa-clock"></i><span>Lun–Dim : 08h – 23h</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Zabacar Restaurant. Tous droits réservés.</p>
+        <p>Fait avec <i class="fas fa-heart" style="color:var(--accent)"></i> au Sénégal</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART -->
+  <button class="float-cart" id="floatCart" onclick="toggleCart()">
+    <i class="fas fa-shopping-basket"></i>
+    <span class="float-cart-count" id="floatCartCount">0</span>
+    <span class="float-cart-total" id="floatCartTotal">0 FCFA</span>
+  </button>
+
+  <!-- ===== ADMIN LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-box admin-login-box">
+      <button class="modal-close" onclick="closeAdminLogin()"><i class="fas fa-times"></i></button>
+      <div class="admin-login-header">
+        <div class="admin-login-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Espace Administration</h3>
+        <p>Accès réservé au personnel Zabacar</p>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <div class="password-wrap">
+          <input type="password" id="adminPassword" placeholder="Entrez votre mot de passe" onkeydown="if(event.key==='Enter') checkAdminLogin()" />
+          <button class="toggle-pass" onclick="togglePassVisibility()"><i class="fas fa-eye" id="eyeIcon"></i></button>
+        </div>
+        <div class="admin-login-error" id="adminLoginError" style="display:none">
+          <i class="fas fa-exclamation-triangle"></i> Mot de passe incorrect
+        </div>
+      </div>
+      <button class="btn-admin-login" onclick="checkAdminLogin()">
+        <i class="fas fa-unlock"></i> Connexion
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <div class="admin-overlay" id="adminDashboard" style="display:none">
+    <div class="admin-panel">
+
+      <!-- Admin Header -->
+      <div class="admin-header">
+        <div class="admin-header-left">
+          <img src="images/logo.jpg" alt="Zabacar" class="admin-header-logo">
+          <div>
+            <h2>Tableau de Bord</h2>
+            <span class="admin-live-badge"><i class="fas fa-circle"></i> En direct</span>
+          </div>
+        </div>
+        <div class="admin-header-right">
+          <div class="admin-stats-mini">
+            <div class="admin-stat-mini">
+              <span id="adminTotalOrders">0</span>
+              <p>Commandes</p>
+            </div>
+            <div class="admin-stat-mini">
+              <span id="adminTotalRevenue">0</span>
+              <p>FCFA Total</p>
+            </div>
+            <div class="admin-stat-mini">
+              <span id="adminPendingOrders">0</span>
+              <p>En attente</p>
+            </div>
+          </div>
+          <button class="btn-admin-logout" onclick="logoutAdmin()">
+            <i class="fas fa-right-from-bracket"></i> Déconnexion
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('orders', this)">
+          <i class="fas fa-receipt"></i> Commandes
+        </button>
+        <button class="admin-tab" onclick="switchAdminTab('stats', this)">
+          <i class="fas fa-chart-bar"></i> Statistiques
+        </button>
+        <button class="admin-tab" onclick="switchAdminTab('products', this)">
+          <i class="fas fa-burger"></i> Produits
+        </button>
+      </div>
+
+      <!-- Tab: Commandes -->
+      <div class="admin-tab-content active" id="adminTabOrders">
+        <div class="admin-orders-toolbar">
+          <div class="admin-filter-group">
+            <button class="admin-filter-btn active" onclick="filterOrders('all',this)">Toutes</button>
+            <button class="admin-filter-btn" onclick="filterOrders('pending',this)">En attente</button>
+            <button class="admin-filter-btn" onclick="filterOrders('done',this)">Servies</button>
+          </div>
+          <button class="btn-clear-orders" onclick="clearAllOrders()">
+            <i class="fas fa-trash"></i> Tout effacer
+          </button>
+        </div>
+        <div class="admin-orders-list" id="adminOrdersList">
+          <div class="admin-empty-state">
+            <i class="fas fa-receipt"></i>
+            <p>Aucune commande pour le moment</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Stats -->
+      <div class="admin-tab-content" id="adminTabStats">
+        <div class="admin-stats-grid">
+          <div class="admin-stats-card">
+            <div class="admin-stats-card-icon green"><i class="fas fa-receipt"></i></div>
+            <div>
+              <p>Total commandes</p>
+              <strong id="statTotal">0</strong>
+            </div>
+          </div>
+          <div class="admin-stats-card">
+            <div class="admin-stats-card-icon gold"><i class="fas fa-coins"></i></div>
+            <div>
+              <p>Chiffre d'affaires</p>
+              <strong id="statRevenue">0 FCFA</strong>
+            </div>
+          </div>
+          <div class="admin-stats-card">
+            <div class="admin-stats-card-icon blue"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <p>Panier moyen</p>
+              <strong id="statAvg">0 FCFA</strong>
+            </div>
+          </div>
+          <div class="admin-stats-card">
+            <div class="admin-stats-card-icon red"><i class="fas fa-clock"></i></div>
+            <div>
+              <p>En attente</p>
+              <strong id="statPending">0</strong>
+            </div>
+          </div>
+        </div>
+        <div class="admin-top-items">
+          <h4><i class="fas fa-trophy"></i> Plats les plus commandés</h4>
+          <div id="adminTopItems"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Produits -->
+      <div class="admin-tab-content" id="adminTabProducts">
+        <div class="products-toolbar">
+          <div class="products-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="prodSearchInput" placeholder="Rechercher un plat..." oninput="renderAdminProducts(this.value)" />
+          </div>
+          <button class="btn-add-product" onclick="openAddProduct()">
+            <i class="fas fa-plus"></i> Nouveau Plat
+          </button>
+        </div>
+        <div class="products-filter-tabs" id="prodFilterTabs">
+          <button class="prod-filter-btn active" onclick="filterAdminProducts('all',this)">Tous</button>
+          <button class="prod-filter-btn" onclick="filterAdminProducts('plats',this)">Plats</button>
+          <button class="prod-filter-btn" onclick="filterAdminProducts('grillades',this)">Grillades</button>
+          <button class="prod-filter-btn" onclick="filterAdminProducts('soupes',this)">Soupes</button>
+          <button class="prod-filter-btn" onclick="filterAdminProducts('boissons',this)">Boissons</button>
+          <button class="prod-filter-btn" onclick="filterAdminProducts('desserts',this)">Desserts</button>
+        </div>
+        <div class="admin-products-grid" id="adminProductsGrid">
+          <div class="admin-empty-state" style="grid-column:1/-1">
+            <i class="fas fa-utensils"></i>
+            <p>Chargement des produits...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST ADMIN -->
+  <div class="admin-notif" id="adminNotif" style="display:none">
+    <div class="admin-notif-inner">
+      <div class="admin-notif-icon"><i class="fas fa-bell"></i></div>
+      <div class="admin-notif-text">
+        <strong id="adminNotifTitle">Nouvelle Commande !</strong>
+        <span id="adminNotifBody">Table X — Y FCFA</span>
+      </div>
+      <button class="admin-notif-close" onclick="document.getElementById('adminNotif').style.display='none'">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT FORM MODAL ===== -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box product-modal-box">
+      <div class="modal-header">
+        <h3 id="productModalTitle"><i class="fas fa-plus-circle"></i> Nouveau Produit</h3>
+        <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="productEditId" value="" />
+        <div class="product-form-grid">
+          <div class="form-group full-width">
+            <label>Nom du plat *</label>
+            <input type="text" id="productName" placeholder="Ex: Thiéboudienne Royal" />
+          </div>
+          <div class="form-group">
+            <label>Catégorie *</label>
+            <select id="productCategory">
+              <option value="plats">Plats Principaux</option>
+              <option value="grillades">Grillades</option>
+              <option value="soupes">Soupes & Bouillons</option>
+              <option value="boissons">Boissons</option>
+              <option value="desserts">Desserts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Prix (FCFA) *</label>
+            <input type="number" id="productPrice" placeholder="Ex: 4500" min="0" />
+          </div>
+          <div class="form-group full-width">
+            <label>Description</label>
+            <textarea id="productDesc" placeholder="Décrivez le plat..." rows="3"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>URL de l'image</label>
+            <input type="url" id="productImage" placeholder="https://images.unsplash.com/..." />
+            <small class="form-hint">Laissez vide pour une image par défaut</small>
+          </div>
+          <div class="form-group">
+            <label>Badge (optionnel)</label>
+            <select id="productBadge">
+              <option value="">Aucun</option>
+              <option value="Signature">Signature</option>
+              <option value="Populaire">Populaire</option>
+              <option value="Chef">Chef</option>
+              <option value="Nouveau">Nouveau</option>
+              <option value="Maison">Maison</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Disponible</label>
+            <div class="toggle-wrap">
+              <label class="toggle-switch">
+                <input type="checkbox" id="productAvailable" checked />
+                <span class="toggle-slider"></span>
+              </label>
+              <span class="toggle-label">Disponible à la commande</span>
+            </div>
+          </div>
+        </div>
+        <!-- Image preview -->
+        <div class="product-img-preview" id="productImgPreview" style="display:none">
+          <img id="productImgPreviewImg" src="" alt="Aperçu" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeProductModal()">Annuler</button>
+        <button class="btn-confirm" id="productSaveBtn" onclick="saveProduct()">
+          <i class="fas fa-save"></i> Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay" id="deleteProductModal">
+    <div class="modal-box" style="max-width:380px;text-align:center">
+      <div style="font-size:48px;margin-bottom:12px">🗑️</div>
+      <h3 style="margin-bottom:8px;color:var(--text)">Supprimer ce produit ?</h3>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:24px" id="deleteProductName">Ce plat sera retiré du menu.</p>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn-cancel" onclick="closeDeleteProduct()">Annuler</button>
+        <button class="btn-confirm" style="background:#e74c3c;border-color:#e74c3c" onclick="confirmDeleteProduct()">
+          <i class="fas fa-trash"></i> Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

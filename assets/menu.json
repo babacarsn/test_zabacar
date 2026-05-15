@@ -1,0 +1,164 @@
+{
+  "restaurant": {
+    "name": "Zabacar",
+    "slogan": "L'Authenticité Sénégalaise dans chaque bouchée",
+    "email": "babacarsamb3075@gmail.com",
+    "phone": "+221 77 000 00 00",
+    "address": "Dakar, Sénégal",
+    "social": {
+      "facebook": "#",
+      "instagram": "#",
+      "twitter": "#",
+      "whatsapp": "#"
+    }
+  },
+  "categories": [
+    {
+      "id": "plats",
+      "name": "Plats Principaux",
+      "icon": "fa-utensils"
+    },
+    {
+      "id": "grillades",
+      "name": "Grillades",
+      "icon": "fa-fire"
+    },
+    {
+      "id": "soupes",
+      "name": "Soupes & Bouillons",
+      "icon": "fa-bowl-hot"
+    },
+    {
+      "id": "boissons",
+      "name": "Boissons",
+      "icon": "fa-glass-water"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "icon": "fa-cake-candles"
+    }
+  ],
+  "menu": [
+    {
+      "id": 1,
+      "name": "Thiéboudienne Royal",
+      "category": "plats",
+      "description": "Le plat national du Sénégal. Riz au poisson rouge parfumé aux légumes du terroir, tomates fraîches et épices ancestrales.",
+      "price": 4500,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?w=400&h=300&fit=crop",
+      "badge": "Signature",
+      "popular": true
+    },
+    {
+      "id": 2,
+      "name": "Yassa Poulet",
+      "category": "plats",
+      "description": "Poulet mariné au citron et aux oignons caramélisés, servi sur riz blanc parfumé. Un classique inoubliable.",
+      "price": 3800,
+      "image": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&h=300&fit=crop",
+      "badge": "Populaire",
+      "popular": true
+    },
+    {
+      "id": 3,
+      "name": "Mafé Bœuf",
+      "category": "plats",
+      "description": "Ragoût de bœuf tendre mijoté dans une onctueuse sauce d'arachide, accompagné de légumes de saison.",
+      "price": 4200,
+      "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&h=300&fit=crop",
+      "badge": null,
+      "popular": false
+    },
+    {
+      "id": 4,
+      "name": "Domoda Poulet",
+      "category": "plats",
+      "description": "Poulet savoureux en sauce tomate épaisse aux arachides, servi avec du riz blanc et plantain frit.",
+      "price": 3500,
+      "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop",
+      "badge": null,
+      "popular": false
+    },
+    {
+      "id": 5,
+      "name": "Brochettes de Bœuf",
+      "category": "grillades",
+      "description": "Cubes de bœuf marinés aux épices africaines, grillés à la braise, servis avec sauce pimentée maison.",
+      "price": 3200,
+      "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop",
+      "badge": "Grillé",
+      "popular": false
+    },
+    {
+      "id": 6,
+      "name": "Poulet Braisé Épicé",
+      "category": "grillades",
+      "description": "Demi-poulet mariné 24h dans nos épices secrètes, braisé lentement. Servi avec frites et salade.",
+      "price": 4800,
+      "image": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&h=300&fit=crop",
+      "badge": "Chef",
+      "popular": true
+    },
+    {
+      "id": 7,
+      "name": "Poisson Braisé",
+      "category": "grillades",
+      "description": "Thiof entier ou capitaine marinés aux herbes et citron, grillés au feu de bois. Accompagné d'attiéké.",
+      "price": 5500,
+      "image": "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=400&h=300&fit=crop",
+      "badge": null,
+      "popular": false
+    },
+    {
+      "id": 8,
+      "name": "Soupe Kandja",
+      "category": "soupes",
+      "description": "Soupe traditionnelle à base de gombo frais, poisson fumé et huile de palme. Réconfort et saveur authentique.",
+      "price": 2500,
+      "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop",
+      "badge": "Traditionnel",
+      "popular": false
+    },
+    {
+      "id": 9,
+      "name": "Bouillon de Poisson",
+      "category": "soupes",
+      "description": "Bouillon léger et parfumé aux légumes, racines de manioc et poisson du jour. Servi avec pain frais.",
+      "price": 2200,
+      "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop",
+      "badge": null,
+      "popular": false
+    },
+    {
+      "id": 10,
+      "name": "Jus de Bissap",
+      "category": "boissons",
+      "description": "Boisson rafraîchissante à base de fleurs d'hibiscus séchées, gingembre et menthe. La boisson nationale.",
+      "price": 800,
+      "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop",
+      "badge": "Maison",
+      "popular": true
+    },
+    {
+      "id": 11,
+      "name": "Jus de Ditakh",
+      "category": "boissons",
+      "description": "Jus de fruit tropical sénégalais à la saveur unique et acidulée. Riche en vitamine C.",
+      "price": 900,
+      "image": "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&h=300&fit=crop",
+      "badge": null,
+      "popular": false
+    },
+    {
+      "id": 12,
+      "name": "Thiakry",
+      "category": "desserts",
+      "description": "Dessert traditionnel à base de couscous de mil, yaourt parfumé à la vanille et fruits secs.",
+      "price": 1500,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=300&fit=crop",
+      "badge": "Maison",
+      "popular": false
+    }
+  ]
+}
